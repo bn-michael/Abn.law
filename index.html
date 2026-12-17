@@ -16,7 +16,8 @@ const demoB={case:'ממנה ב׳',family:'בן/בת זוג וילדים',first:'
 const label={case:'מזהה הדגמה',family:'רקע משפחתי',first:'מועמד ראשון',second:'מועמד נוסף',order:'אופן פעולה לשיחה',backup:'מועמד חלופי',areas:'תחומים לדיון',personal:'עניינים אישיים',medical:'עניינים רפואיים',property:'ענייני רכוש',notify:'יידוע אדם נוסף',docs:'מסמכים'};
 const prompts={case:'לבחור מזהה הדגמה לממנה.',family:'לברר רקע משפחתי רלוונטי.',first:'לברר את זהות המועמד הראשון.',second:'לברר האם נשקל מועמד נוסף.',order:'לברר כיצד המועמדים אמורים לפעול.',backup:'לברר אם יש צורך במועמד חלופי.',areas:'לבחור את התחומים שיידונו בפגישה.',personal:'לברר העדפות בעניינים אישיים.',medical:'לברר העדפות בעניינים רפואיים.',property:'לברר העדפות בענייני רכוש.',notify:'לברר האם יידוע אדם נוסף רצוי.',docs:'לאשר אילו מסמכים נדרשים ומה חסר.'};
 const topics={personal:'עניינים אישיים',medical:'עניינים רפואיים',property:'ענייני רכוש'};
-const active=(k,d)=>k==='order'?String(d.second||'').startsWith('אדם '):topics[k]?(d.areas||[]).includes(topics[k]):true;
+const person=v=>String(v||'').startsWith('אדם ');
+const active=(k,d)=>k==='order'?person(d.first)&&person(d.second)&&d.first!==d.second:topics[k]?(d.areas||[]).includes(topics[k]):true;
 function draft(d){
  const a=String(d.first||''),b=String(d.second||''),c=String(d.backup||''),f=[],pending=d.areas||[];
  if(a.startsWith('אדם ')&&a===b)f.push('אותה דמות נבחרה כמועמד הראשון וכמועמד נוסף. לבדוק אם זו כפילות.');
@@ -77,7 +78,7 @@ if(typeof document!=='undefined'){
   }).join('');
  }
  function go(i){at=i;if(i===3&&time)elapsed=Math.max(1,Math.round((Date.now()-time)/1000));render();(at===3?$('reviewTitle'):$('sectionTitle')).focus();}
- function load(d){data=JSON.parse(JSON.stringify(d));time=0;elapsed=0;go(0);}
+ function load(d){data=JSON.parse(JSON.stringify(d));time=Object.keys(data).length?Date.now():0;elapsed=0;go(0);}
  $('questions').addEventListener('change',e=>{if(!time)time=Date.now();const k=e.target.name;
   data[k]=e.target.type==='checkbox'?[...$('questions').querySelectorAll('input[name="'+k+'"]:checked')].map(x=>x.value):e.target.value;
   for(const x of $('questions').querySelectorAll('fieldset'))x.hidden=!active(x.dataset.field,data);
@@ -85,6 +86,6 @@ if(typeof document!=='undefined'){
  $('steps').querySelectorAll('button').forEach((e,i)=>e.onclick=()=>go(i));
  $('next').onclick=()=>go(at+1);$('previous').onclick=()=>go(at-1);
  $('demoA').onclick=()=>load(demoA);$('demoB').onclick=()=>load(demoB);$('reset').onclick=()=>load({});
- $('word').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(docx(data));a.download='Intake-Pilot-'+(data.case==='ממנה ב׳'?'B':'A')+'.docx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);};
+ $('word').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(docx(data));a.download='Intake-Pilot-'+({'ממנה א׳':'A','ממנה ב׳':'B'}[data.case]||'Draft')+'.docx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);};
  render();
 }</script></body></html>
