@@ -1,0 +1,90 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>פיילוט שאלון מקדים</title><style>
+:root{color-scheme:light;--deep:#153e35;--ink:#1d302b;--background:#eff5f2;--muted:#49645a;--line:#ceded7;--white:#fff;--gold:#f5e9d4}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--background);color:var(--ink);font:1rem/1.5 Arial,sans-serif}main{max-width:54rem;margin:0 auto;padding:clamp(.85rem,4vw,2.5rem)}header{background:var(--deep);color:white;border-radius:1.05rem;padding:clamp(1.15rem,5vw,2.5rem);box-shadow:0 .45rem 1.6rem #163b3514}header p{color:#e3f0eb;margin:.35rem 0}h1{font-size:clamp(1.9rem,5vw,3rem);margin:.4rem 0;line-height:1.12}h2{margin:0 0 1rem;font-size:1.5rem}h3{margin:0 0 .7rem}small{font-size:.875rem}.tag{display:inline-block;background:var(--gold);color:#523f21;border-radius:2rem;padding:.23rem .7rem;font-weight:700;font-size:.88rem}.toolbar,.controls{display:flex;flex-wrap:wrap;gap:.5rem}.toolbar{margin:1rem 0}.stepbar{display:grid;grid-template-columns:repeat(4,1fr);gap:.38rem;margin:.8rem 0}.stepbar button{font-size:.94rem;padding:.5rem .25rem}button,select{font:inherit;border-radius:.55rem;min-height:2.8rem}button{border:1px solid #98b1a5;background:var(--white);color:var(--deep);padding:.47rem .85rem;cursor:pointer;font-weight:700}.strong,.current{background:var(--deep);color:white;border-color:var(--deep)}:focus-visible{outline:3px solid #976224;outline-offset:3px}.box{background:var(--white);border:1px solid var(--line);border-radius:1rem;padding:clamp(.9rem,4vw,1.6rem)}fieldset{margin:0 0 .95rem;padding:.55rem .8rem .75rem;border:1px solid var(--line);border-radius:.55rem;min-inline-size:0}legend{padding:0 .3rem;font-weight:bold}fieldset p{font-size:.94rem;color:var(--muted);margin:0 0 .45rem}select{width:100%;border:1px solid #96afa3;color:var(--ink);background:white;padding:.3rem .65rem}.choices{display:flex;flex-wrap:wrap;gap:.6rem 1rem}.choices label{display:flex;gap:.45rem;align-items:center;min-height:2.25rem}.choices input{width:1.2rem;height:1.2rem;accent-color:var(--deep)}dl{margin:0 0 1rem}dl div{display:grid;grid-template-columns:1fr 1.6fr;gap:.35rem;padding:.36rem .4rem;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0}.callout{background:#fdf4e3;border:1px solid #e6d5b4;padding:.8rem;border-radius:.6rem;margin:1rem 0}.callout ul{margin:0;padding-inline-start:1.35rem}.controls{margin-top:1rem;justify-content:flex-start}.muted,.foot{color:var(--muted)}.foot{padding:.7rem .15rem;font-size:.94rem}summary{cursor:pointer;font-weight:bold}details p{margin:.35rem 0}.wp{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}.wp h2{margin:0}@media(max-width:420px){.stepbar{grid-template-columns:repeat(2,1fr)}.toolbar button{flex:1}}
+</style></head><body><main>
+<header><span class="tag">פיילוט פנימי · נתונים בדויים בלבד</span><h1>שאלון מקדים לפגישה</h1><p>מסלול הנחיות מקדימות במסגרת ייפוי כוח מתמשך. בוחרים תשובות בדויות ומקבלים טיוטת הכנה לפגישת ייעוץ בעברית.</p></header>
+<div class="toolbar"><button id="demoA" type="button">טעינת דוגמה א׳</button><button id="demoB" type="button">טעינת דוגמה ב׳ עם כפילות</button><button id="reset" type="button">התחלה מחדש</button></div>
+<nav class="stepbar" id="steps" aria-label="שלבי הפיילוט"><button type="button">פרטי מקרה</button><button type="button">מיופי כוח</button><button type="button">נושאים לפגישה</button><button type="button">טיוטה לעיון</button></nav>
+<section class="box" id="panel" aria-labelledby="sectionTitle"><h2 tabindex="-1" id="sectionTitle">פרטי מקרה</h2><div id="questions"></div><small class="muted">אפשר להשאיר תשובות פתוחות. הן יסומנו לבירור בטיוטה.</small></section>
+<section class="box" id="review" hidden aria-labelledby="reviewTitle"><div class="wp"><h2 tabindex="-1" id="reviewTitle">טיוטת הכנה לפגישה</h2><button class="strong" id="word" type="button">הורדת Word</button></div><p class="muted">נתונים בדויים. לעיון פנימי בלבד, לא לחתימה או להגשה.</p><p id="elapsed" class="muted" aria-live="polite"></p><dl id="rows"></dl><div class="callout"><h3>נקודות לבירור</h3><ul id="flags"></ul></div></section>
+<div class="controls"><button id="next" class="strong" type="button">המשך</button><button id="previous" type="button" hidden>חזרה</button></div>
+<div class="foot"><details><summary>איך לבדוק אם הפיילוט מועיל?</summary><p>התחילו במקרה בדוי זהה בשני מסלולים: הכנת דף לפגישה ידנית ובהפקה מהשאלון. השוו זמן עד טיוטה, מספר השלמות נדרשות ומספר טעויות.</p><p>בדוגמה ב׳ בדקו שהכפילות מסומנת. בחרו דמות נוספת אחרת והפיקו שוב את הטיוטה כדי לוודא שהסימון נעלם. כל ממנה נבדק בנפרד.</p></details><p>התשובות נשמרות רק בזיכרון הדף עד סגירה או איפוס. אין תעודות זהות, מסמכים, הקלטות, שליחה למשרד או חיבור לפורטל ממשלתי. הטיוטה מבוססת על תבנית הדגמה קבועה, לא על תבנית משרד מאושרת.</p></div>
+</main><script>'use strict';
+const Q=[["case","מי ממלא את השאלון?","מזהה בדוי נפרד לכל ממנה.",["ממנה א׳","ממנה ב׳"]],["family","מה הרקע המשפחתי שחשוב להעלות בפגישה?","אין צורך בשמות או בפרטים מזהים.",["בן/בת זוג וילדים","ילדים בלבד","בן/בת זוג בלבד","אין ילדים או בן/בת זוג","מעדיף/ה לשוחח בפגישה"]],["first","מי האדם הראשון שתרצו לשקול כמיופה כוח?","השמות הם דמויות הדגמה, לא מינוי.",["אדם א׳ (בדוי)","אדם ב׳ (בדוי)","אדם ג׳ (בדוי)","טרם בחרתי"]],["second","האם תרצו לשקול מיופה כוח נוסף?","אפשר לבחור שאין נוסף או להשאיר פתוח.",["אדם א׳ (בדוי)","אדם ב׳ (בדוי)","אדם ג׳ (בדוי)","אין מיופה כוח נוסף","טרם החלטתי"]],["order","אם יש כמה מיופי כוח, איך תרצו שיפעלו?","הבחירה מיועדת לשיחה, לא להסדר סופי.",["ביחד","כל אחד בנפרד","לפי חלוקת תחומים","טרם החלטתי"]],["backup","האם יש אדם חלופי שתרצו לשקול?","למקרה שבו אדם אחר לא יוכל למלא את התפקיד.",["אדם א׳ (בדוי)","אדם ב׳ (בדוי)","אדם ג׳ (בדוי)","אין חלופי","טרם החלטתי"]],["areas","אילו תחומים תרצו להעלות בפגישה?","אפשר לסמן יותר מתחום אחד.",["עניינים אישיים","עניינים רפואיים","ענייני רכוש","עוד לא החלטתי"],true],["personal","בעניינים אישיים, מה חשוב לכם לברר?","השאלון לא קובע החלטות בפועל.",["מגורים ושגרת חיים","עזרה בבית","קשר עם המשפחה","אין העדפה כרגע","לשיחה בפגישה"]],["medical","מה תרצו להעלות בשיחה על עניינים רפואיים?","אין למסור אבחנות או מידע רפואי בדמו.",["מי יהיה מעורב בהחלטות","איך לעדכן בני משפחה","לשיחה בפגישה"]],["property","מה תרצו להעלות בשיחה על ענייני רכוש?","אין למסור סכומים, חשבונות או פרטי נכסים.",["ניהול הוצאות שוטפות","דיור ונכסים","תמיכה בבני משפחה","לשיחה בפגישה"]],["notify","האם תרצו לשקול ליידע אדם נוסף?","לא נאספים פרטי התקשרות.",["כן, לברר מי ובאילו מצבים","לא כרגע","טרם החלטתי"]],["docs","אילו מסמכים זמינים לקראת הפגישה?","סימון סטטוס בלבד. אין העלאת מסמכים בדמו.",["דוגמת מסמכים מוכנה","חלק מהמסמכים חסרים","צריך לקבל רשימה מהמשרד"]]];
+const steps=[['פרטי מקרה',['case','family','docs']],['מיופי כוח',['first','second','order','backup']],['נושאים לפגישה',['areas','personal','medical','property','notify']]];
+const demoA={case:'ממנה א׳',family:'בן/בת זוג וילדים',first:'אדם א׳ (בדוי)',second:'אדם ב׳ (בדוי)',order:'לפי חלוקת תחומים',backup:'אדם ג׳ (בדוי)',areas:['עניינים אישיים','עניינים רפואיים','ענייני רכוש'],personal:'עזרה בבית',medical:'לשיחה בפגישה',property:'ניהול הוצאות שוטפות',notify:'טרם החלטתי',docs:'חלק מהמסמכים חסרים'};
+const demoB={case:'ממנה ב׳',family:'בן/בת זוג וילדים',first:'אדם ב׳ (בדוי)',second:'אדם ב׳ (בדוי)',order:'טרם החלטתי',backup:'טרם החלטתי',areas:['עניינים אישיים','ענייני רכוש'],personal:'מגורים ושגרת חיים',property:'לשיחה בפגישה',notify:'לא כרגע',docs:'צריך לקבל רשימה מהמשרד'};
+const label={case:'מזהה הדגמה',family:'רקע משפחתי',first:'מועמד ראשון',second:'מועמד נוסף',order:'אופן פעולה לשיחה',backup:'מועמד חלופי',areas:'תחומים לדיון',personal:'עניינים אישיים',medical:'עניינים רפואיים',property:'ענייני רכוש',notify:'יידוע אדם נוסף',docs:'מסמכים'};
+const prompts={case:'לבחור מזהה הדגמה לממנה.',family:'לברר רקע משפחתי רלוונטי.',first:'לברר את זהות המועמד הראשון.',second:'לברר האם נשקל מועמד נוסף.',order:'לברר כיצד המועמדים אמורים לפעול.',backup:'לברר אם יש צורך במועמד חלופי.',areas:'לבחור את התחומים שיידונו בפגישה.',personal:'לברר העדפות בעניינים אישיים.',medical:'לברר העדפות בעניינים רפואיים.',property:'לברר העדפות בענייני רכוש.',notify:'לברר האם יידוע אדם נוסף רצוי.',docs:'לאשר אילו מסמכים נדרשים ומה חסר.'};
+const topics={personal:'עניינים אישיים',medical:'עניינים רפואיים',property:'ענייני רכוש'};
+const active=(k,d)=>k==='order'?String(d.second||'').startsWith('אדם '):topics[k]?(d.areas||[]).includes(topics[k]):true;
+function draft(d){
+ const a=String(d.first||''),b=String(d.second||''),c=String(d.backup||''),f=[],pending=d.areas||[];
+ if(a.startsWith('אדם ')&&a===b)f.push('אותה דמות נבחרה כמועמד הראשון וכמועמד נוסף. לבדוק אם זו כפילות.');
+ if(c.startsWith('אדם ')&&(c===a||c===b))f.push('המועמד החלופי מופיע גם כמועמד עיקרי. לבדוק את הבחירה.');
+ if(d.order==='לפי חלוקת תחומים'&&active('order',d))f.push('טרם הוגדרה חלוקת התחומים בין המועמדים.');
+ if(pending.includes('עוד לא החלטתי')&&pending.length>1)f.push('נבחרו תחומים לצד ״עוד לא החלטתי״. לוודא מה סגור ומה פתוח.');
+ for(const [k] of Q)if(active(k,d)){
+  const v=d[k];if(!v||!v.length||(k==='docs'&&v!=='דוגמת מסמכים מוכנה')||/טרם|עוד לא|בפגישה|לברר/.test(String(v))) f.push(prompts[k]);
+ }
+ const rows=Object.keys(label).filter(k=>active(k,d)).map(k=>[label[k],Array.isArray(d[k])?d[k].join(', ')||'לא נענה':d[k]||'לא נענה']);
+ return {rows,flags:[...new Set(f)]};
+}
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[x]));
+function docx(d){
+ const {rows,flags}=draft(d),W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+ const para=(s,kind='body')=>{
+ const set={title:[36,'163B35',1,220],heading:[26,'163B35',1,110],body:[22,'24342F',0,85],notice:[21,'A14F23',1,230]}[kind];
+ return '<w:p><w:pPr>'+(kind==='heading'?'<w:keepNext/>':'')+'<w:bidi/><w:spacing w:after="'+set[3]+'"/><w:jc w:val="start"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>'+(set[2]?'<w:b/><w:bCs/>':'')+'<w:color w:val="'+set[1]+'"/><w:sz w:val="'+set[0]+'"/><w:szCs w:val="'+set[0]+'"/><w:rtl/><w:lang w:bidi="he-IL"/></w:rPr><w:t xml:space="preserve">'+esc(s)+'</w:t></w:r></w:p>';
+ };
+ const xml={ 
+ '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+ '_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+ 'word/document.xml':'<w:document xmlns:w="'+W+'"><w:body>'+para('טיוטת הכנה לפגישת ייעוץ','title')+para('פיילוט | נתונים בדויים בלבד | לא לחתימה או להגשה','notice')+para('שאלון מקדים: הנחיות מקדימות במסגרת ייפוי כוח מתמשך. המסמך מרכז את תשובות ההדגמה ואינו מסמך משפטי.')+para('תשובות שסומנו','heading')+rows.map(([k,v])=>para(k+': '+v)).join('')+para('נקודות לבירור בפגישה','heading')+(flags.length?flags.map((x,i)=>para((i+1)+'. '+x)).join(''):para('לא נמצאו חוסרים לפי כללי הדמו. עדיין נדרש עיון מקצועי.'))+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="880" w:bottom="880" w:right="1080" w:left="1080"/><w:bidi/></w:sectPr></w:body></w:document>'
+ };return zip(xml);
+}
+const bytes=new TextEncoder();
+function crc(a){let c=-1;for(const b of a){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return(c^-1)>>>0;}
+function zip(list){
+ const locals=[],central=[]; let offset=0,csize=0;
+ for(const [name,xml] of Object.entries(list)){
+  const n=bytes.encode(name), b=bytes.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+xml), c=crc(b);
+  const h=new Uint8Array(30),dv=new DataView(h.buffer);dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint16(12,33,true);dv.setUint32(14,c,true);dv.setUint32(18,b.length,true);dv.setUint32(22,b.length,true);dv.setUint16(26,n.length,true);locals.push(h,n,b);
+  const z=new Uint8Array(46),w=new DataView(z.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(14,33,true);w.setUint32(16,c,true);w.setUint32(20,b.length,true);w.setUint32(24,b.length,true);w.setUint16(28,n.length,true);w.setUint32(42,offset,true);central.push(z,n);
+  offset+=h.length+n.length+b.length;csize+=z.length+n.length;
+ }
+ const end=new Uint8Array(22),tail=new DataView(end.buffer);tail.setUint32(0,0x06054b50,true);tail.setUint16(8,central.length/2,true);tail.setUint16(10,central.length/2,true);tail.setUint32(12,csize,true);tail.setUint32(16,offset,true);
+ return new Blob([...locals,...central,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+if(typeof module!=='undefined')module.exports={draft,docx,demoA,demoB,active};
+if(typeof document!=='undefined'){
+ const $=x=>document.getElementById(x);let data={},at=0,time=0,elapsed=0;
+ function render(){
+  $('steps').querySelectorAll('button').forEach((x,i)=>{x.classList.toggle('current',i===at);if(i===at)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current')});
+  $('panel').hidden=at===3;$('review').hidden=at!==3;
+  $('previous').hidden=at===0;$('next').hidden=at===3;
+  $('next').textContent=at===2?'לתצוגת הטיוטה':'המשך';
+  if(at===3){const {rows,flags}=draft(data);
+    $('rows').innerHTML=rows.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('');
+    $('flags').innerHTML=(flags.length?flags:['לא נמצאו חוסרים לפי כללי הדמו. עדיין נדרש עיון מקצועי.']).map(f=>'<li>'+esc(f)+'</li>').join('');
+    $('elapsed').textContent=elapsed?'זמן מילוי בניסיון הזה: '+(elapsed>=60?Math.floor(elapsed/60)+' דק׳ ו־':'')+(elapsed%60)+' שנ׳.':'';
+    return;
+  }
+  $('sectionTitle').textContent=steps[at][0];
+  $('questions').innerHTML=steps[at][1].map(k=>{
+   const [,title,help,opts,multi]=Q.find(x=>x[0]===k);
+   const c=multi?'<div class="choices">'+opts.map(v=>'<label><input type="checkbox" name="'+k+'" value="'+esc(v)+'" '+((data[k]||[]).includes(v)?'checked':'')+'>'+esc(v)+'</label>').join('')+'</div>':'<select aria-labelledby="label-'+k+'" aria-describedby="help-'+k+'" name="'+k+'"><option value="">לא נענה</option>'+opts.map(v=>'<option '+(data[k]===v?'selected ':'')+'value="'+esc(v)+'">'+esc(v)+'</option>').join('')+'</select>';
+   return '<fieldset data-field="'+k+'" '+(active(k,data)?'':'hidden')+'><legend id="label-'+k+'">'+esc(title)+'</legend><p id="help-'+k+'">'+esc(help)+'</p>'+c+'</fieldset>';
+  }).join('');
+ }
+ function go(i){at=i;if(i===3&&time)elapsed=Math.max(1,Math.round((Date.now()-time)/1000));render();(at===3?$('reviewTitle'):$('sectionTitle')).focus();}
+ function load(d){data=JSON.parse(JSON.stringify(d));time=0;elapsed=0;go(0);}
+ $('questions').addEventListener('change',e=>{if(!time)time=Date.now();const k=e.target.name;
+  data[k]=e.target.type==='checkbox'?[...$('questions').querySelectorAll('input[name="'+k+'"]:checked')].map(x=>x.value):e.target.value;
+  for(const x of $('questions').querySelectorAll('fieldset'))x.hidden=!active(x.dataset.field,data);
+ });
+ $('steps').querySelectorAll('button').forEach((e,i)=>e.onclick=()=>go(i));
+ $('next').onclick=()=>go(at+1);$('previous').onclick=()=>go(at-1);
+ $('demoA').onclick=()=>load(demoA);$('demoB').onclick=()=>load(demoB);$('reset').onclick=()=>load({});
+ $('word').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(docx(data));a.download='Intake-Pilot-'+(data.case==='ממנה ב׳'?'B':'A')+'.docx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);};
+ render();
+}</script></body></html>
